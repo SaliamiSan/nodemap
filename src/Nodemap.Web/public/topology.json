@@ -1,0 +1,198 @@
+{
+  "id": "shop",
+  "title": "E-commerce",
+  "nodes": [
+    {
+      "id": "s0",
+      "type": "web",
+      "name": "web-client",
+      "tech": "React",
+      "desc": "Веб-приложение интернет-магазина.",
+      "api": "",
+      "state": 0,
+      "version": "2.4.0",
+      "position": {
+        "x": 148,
+        "y": 0
+      }
+    },
+    {
+      "id": "s1",
+      "type": "mobile",
+      "name": "mobile-app",
+      "tech": "Swift",
+      "desc": "Мобильное приложение для iOS.",
+      "api": "",
+      "state": 0,
+      "version": "1.6.1",
+      "position": {
+        "x": 532,
+        "y": 0
+      }
+    },
+    {
+      "id": "s2",
+      "type": "gateway",
+      "name": "api-gateway",
+      "tech": "NGINX",
+      "desc": "Направляет запросы веб- и мобильных клиентов к сервисам.",
+      "api": "POST /api/auth/login\nGET /api/catalog\nPOST /api/orders",
+      "state": 0,
+      "version": "1.12.0",
+      "position": {
+        "x": 340,
+        "y": 180
+      }
+    },
+    {
+      "id": "s3",
+      "type": "auth",
+      "name": "auth-service",
+      "tech": "Go",
+      "desc": "Аутентификация пользователей и выдача токенов.",
+      "api": "POST /login\nPOST /refresh",
+      "state": 0,
+      "version": "2.1.4",
+      "position": {
+        "x": 0,
+        "y": 360
+      }
+    },
+    {
+      "id": "s4",
+      "type": "order",
+      "name": "order-service",
+      "tech": "Node.js",
+      "desc": "Создание и обработка заказов.",
+      "api": "POST /orders\nGET /orders/{id}",
+      "state": 0,
+      "version": "3.2.0",
+      "position": {
+        "x": 340,
+        "y": 360
+      }
+    },
+    {
+      "id": "s5",
+      "type": "catalog",
+      "name": "catalog-service",
+      "tech": "Python",
+      "desc": "Каталог товаров, цены и остатки.",
+      "api": "GET /catalog\nGET /catalog/{id}",
+      "state": 0,
+      "version": "1.0.5",
+      "position": {
+        "x": 680,
+        "y": 360
+      }
+    },
+    {
+      "id": "s6",
+      "type": "db",
+      "name": "users-db",
+      "tech": "PostgreSQL",
+      "desc": "Данные учётных записей пользователей.",
+      "api": "",
+      "state": 0,
+      "version": "16.2",
+      "position": {
+        "x": 0,
+        "y": 540
+      }
+    },
+    {
+      "id": "s7",
+      "type": "payment",
+      "name": "payment-service",
+      "tech": "Java",
+      "desc": "Обрабатывает события создания заказа и проводит оплату.",
+      "api": "EVENT order.created\nGET /payments/{id}",
+      "state": 0,
+      "version": "2.3.4",
+      "position": {
+        "x": 340,
+        "y": 540
+      }
+    },
+    {
+      "id": "s8",
+      "type": "db",
+      "name": "catalog-db",
+      "tech": "PostgreSQL",
+      "desc": "Товары и категории каталога.",
+      "api": "",
+      "state": 0,
+      "version": "16.2",
+      "position": {
+        "x": 680,
+        "y": 540
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "l0",
+      "a": "s0",
+      "b": "s2",
+      "label": "HTTPS",
+      "async": false
+    },
+    {
+      "id": "l1",
+      "a": "s1",
+      "b": "s2",
+      "label": "HTTPS",
+      "async": false
+    },
+    {
+      "id": "l2",
+      "a": "s2",
+      "b": "s3",
+      "label": "REST",
+      "async": false
+    },
+    {
+      "id": "l3",
+      "a": "s2",
+      "b": "s4",
+      "label": "REST",
+      "async": false
+    },
+    {
+      "id": "l4",
+      "a": "s2",
+      "b": "s5",
+      "label": "gRPC",
+      "async": false
+    },
+    {
+      "id": "l5",
+      "a": "s3",
+      "b": "s6",
+      "label": "SQL",
+      "async": false
+    },
+    {
+      "id": "l6",
+      "a": "s4",
+      "b": "s7",
+      "label": "Kafka",
+      "async": true
+    },
+    {
+      "id": "l7",
+      "a": "s5",
+      "b": "s8",
+      "label": "SQL",
+      "async": false
+    },
+    {
+      "id": "l8",
+      "a": "s4",
+      "b": "s5",
+      "label": "gRPC",
+      "async": false
+    }
+  ],
+  "layout": "tree"
+}
