@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Nodemap.Contracts/Nodemap.Contracts.csproj" />
+    <Project Path="src/Nodemap.Domain/Nodemap.Domain.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Nodemap.Tests/Nodemap.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Nodemap.Generate/Nodemap.Generate.csproj" />
+  </Folder>
+</Solution>

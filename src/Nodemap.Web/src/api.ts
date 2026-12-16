@@ -1,32 +1,5 @@
-import { z } from "zod";
-const id = z.string().trim().min(1);
-const service = z.object({
-  id,
-  name: id,
-  type: z.string().default("service"),
-  tech: z.string().default(""),
-  desc: z.string().default(""),
-  api: z.string().default(""),
-  state: z.int().min(0).max(2).default(0),
-  version: z.string().default(""),
-  position: z.object({ x: z.number(), y: z.number() }),
-});
-const link = z.object({
-  id,
-  a: id,
-  b: id,
-  label: id,
-  async: z.boolean().default(false),
-});
-const schema = z.object({
-  id,
-  title: id,
-  nodes: z.array(service),
-  links: z.array(link),
-});
-export type Project = z.infer<typeof schema>;
-export type Service = z.infer<typeof service>;
-export type Link = z.infer<typeof link>;
+import { ProjectSchema as schema, type Project } from "./topology.generated";
+export type { Project, Service, Link } from "./topology.generated";
 export async function loadProject(): Promise<Project> {
   const response = await fetch(
     import.meta.env.VITE_TOPOLOGY_URL || "/topology.json",
